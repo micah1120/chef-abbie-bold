@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Caveat', cursive;
+  --font-script: 'Caveat', cursive;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  --font-condensed: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-parchment: var(--parchment);
+  --color-linen: var(--linen);
+  --color-sage: var(--sage);
+  --color-kraft: var(--kraft);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-accent-gold: var(--v2-navy);
+  --color-accent-gold-soft: var(--muted);
+  --color-accent-red: var(--v2-navy);
+  /* Legacy aliases → navy palette */
+  --color-punch: var(--muted);
+  --color-punch-foreground: var(--punch-foreground);
+  --color-punch-ink: var(--v2-navy);
+  --color-hot-pink: var(--v2-navy);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --breakpoint-tab: 42.5rem;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+:root {
+  /* Brand — deep midnight blue */
+  --v2-navy: #0a1628;
+  --v2-navy-muted: #3d4f68;
+
+  --background: hsl(0 0% 100%);
+  --foreground: var(--v2-navy);
+  --card: hsl(0 0% 100%);
+  --card-foreground: var(--v2-navy);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: var(--v2-navy);
+  --primary: var(--v2-navy);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(0 0% 97%);
+  --secondary-foreground: var(--v2-navy);
+  --muted: hsl(0 0% 97%);
+  --muted-foreground: var(--v2-navy-muted);
+  --fil-gold: var(--v2-navy);
+  --fil-gold-soft: hsl(0 0% 96%);
+  --fil-red: var(--v2-navy);
+  --accent: hsl(0 0% 96%);
+  --accent-foreground: var(--v2-navy);
+  --destructive: hsl(0 65% 45%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 86%);
+  --input: hsl(0 0% 80%);
+  --ring: var(--v2-navy);
+  --cream: hsl(35 40% 98%);
+  --gold: hsl(40 60% 50%);
+  --ink: var(--v2-navy);
+  --parchment: hsl(0 0% 100%);
+  --linen: hsl(38 33% 95%);
+  --sage: hsl(95 14% 42%);
+  --kraft: hsl(32 38% 82%);
+  --sky: hsl(0 0% 94%);
+  --sky-deep: hsl(0 0% 89%);
+  --punch: hsl(0 0% 96%);
+  --punch-foreground: var(--v2-navy);
+  --punch-ink: var(--v2-navy);
+  --hot-pink: var(--v2-navy);
+  --radius: 0.5rem;
+  --chart-1: hsl(12 76% 61%);
+  --chart-2: hsl(173 58% 39%);
+  --chart-3: hsl(0 0% 24%);
+  --chart-4: hsl(43 74% 66%);
+  --chart-5: hsl(27 87% 67%);
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(0 0% 20%);
+}
+
+.dark {
+  --background: hsl(0 0% 8%);
+  --foreground: hsl(0 0% 96%);
+  --card: hsl(0 0% 10%);
+  --card-foreground: hsl(0 0% 96%);
+  --popover: hsl(0 0% 10%);
+  --popover-foreground: hsl(0 0% 96%);
+  --primary: hsl(0 0% 96%);
+  --primary-foreground: hsl(0 0% 8%);
+  --secondary: hsl(0 0% 14%);
+  --secondary-foreground: hsl(0 0% 96%);
+  --muted: hsl(0 0% 14%);
+  --muted-foreground: hsl(0 0% 65%);
+  --accent: hsl(0 0% 14%);
+  --accent-foreground: hsl(0 0% 96%);
+  --destructive: hsl(0 60% 45%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 22%);
+  --input: hsl(0 0% 25%);
+  --ring: hsl(0 0% 96%);
+  --cream: hsl(0 0% 12%);
+  --gold: hsl(40 60% 55%);
+  --ink: hsl(0 0% 8%);
+  --parchment: hsl(0 0% 96%);
+  --linen: hsl(35 10% 14%);
+  --sage: hsl(95 16% 60%);
+  --kraft: hsl(32 20% 30%);
+  --sky: hsl(0 0% 18%);
+  --sky-deep: hsl(0 0% 22%);
+  --fil-gold: var(--v2-navy);
+  --fil-gold-soft: hsl(0 0% 14%);
+  --fil-red: var(--v2-navy);
+  --punch: hsl(0 0% 14%);
+  --punch-foreground: hsl(0 0% 96%);
+  --punch-ink: var(--v2-navy);
+  --hot-pink: var(--v2-navy);
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(0 0% 12%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(0 0% 35%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-size: 106.25%;
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading font-medium;
+  }
+
+  p {
+    @apply text-muted-foreground;
+  }
+
+  :where(.bg-primary) p {
+    color: hsl(0 0% 78%);
+  }
+}
+
+@layer utilities {
+  /* V2 palette: navy + white space */
+  .v2-theme {
+    --v2-shell: hsl(0 0% 100%);
+    --v2-panel: hsl(0 0% 100%);
+    --background: var(--v2-shell);
+    --foreground: var(--v2-navy);
+    --primary: var(--v2-navy);
+    --primary-foreground: hsl(0 0% 100%);
+    --fil-gold: var(--v2-navy);
+    --fil-gold-soft: hsl(0 0% 96%);
+    --fil-red: var(--v2-navy);
+    --secondary: hsl(0 0% 97%);
+    --secondary-foreground: var(--v2-navy);
+    --muted: hsl(0 0% 97%);
+    --muted-foreground: var(--v2-navy-muted);
+    --accent: hsl(0 0% 96%);
+    --accent-foreground: var(--v2-navy);
+    --border: hsl(0 0% 86%);
+    --input: hsl(0 0% 80%);
+    --ring: var(--v2-navy);
+    --punch: hsl(0 0% 96%);
+    --punch-foreground: var(--v2-navy);
+    --punch-ink: var(--v2-navy);
+    --hot-pink: var(--v2-navy);
+    color: var(--foreground);
+  }
+
+  .v2-surface {
+    background: var(--v2-panel);
+    color: var(--v2-navy);
+    box-shadow:
+      0 16px 40px rgb(10 22 40 / 0.08),
+      0 2px 8px rgb(10 22 40 / 0.05);
+  }
+
+  .v2-surface :where(p:not([class*="text-"])) {
+    color: var(--v2-navy-muted);
+  }
+
+  .v2-brand-zone {
+    color: var(--v2-navy);
+  }
+
+  .v2-text-outline {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.042em var(--v2-navy);
+    paint-order: stroke fill;
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+
+  /* Sans companion to script — wide-track small caps (Homestead-style combo) */
+  .font-label {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 1024px) {
+    .font-label {
+      font-size: 0.75rem;
+    }
+  }
+
+  .v2-navy-scope {
+    --primary: var(--v2-navy);
+    --primary-foreground: hsl(0 0% 100%);
+    --ring: var(--v2-navy);
+  }
+
+  /* Book Chef modal — navy accents on v2 */
+  .booking-v2-theme {
+    --ring: var(--v2-navy);
+  }
+
+  .booking-v2-theme .booking-title-icon,
+  .booking-v2-theme .booking-step-label[data-state="current"],
+  .booking-v2-theme .booking-step-icon {
+    color: var(--v2-navy);
+  }
+
+  .booking-v2-theme .booking-step-bar[data-state="complete"] {
+    background-color: color-mix(in srgb, var(--v2-navy) 35%, hsl(0 0% 86%));
+  }
+
+  .booking-v2-theme .booking-step-bar[data-state="current"] {
+    background-color: var(--v2-navy);
+  }
+
+  .booking-v2-theme .booking-service-card[data-selected="true"],
+  .booking-v2-theme .booking-time-slot[data-selected="true"] {
+    border-color: var(--v2-navy);
+    background-color: var(--v2-navy);
+    color: hsl(0 0% 100%);
+  }
+
+  .booking-v2-theme .booking-service-card[data-selected="false"]:hover,
+  .booking-v2-theme .booking-time-slot[data-selected="false"]:hover {
+    border-color: color-mix(in srgb, var(--v2-navy) 40%, var(--border));
+  }
+
+  .booking-v2-theme .booking-field:focus-within {
+    border-color: var(--v2-navy);
+  }
+
+  .booking-v2-theme .booking-field:focus-within .booking-field-icon {
+    color: var(--v2-navy);
+  }
+
+  .booking-v2-theme .booking-nav-btn[data-variant="solid"],
+  .booking-v2-theme .booking-nav-btn[data-booking-action="next"] {
+    background-color: var(--v2-navy);
+    color: hsl(0 0% 100%);
+  }
+
+  .booking-v2-theme .booking-nav-btn[data-variant="solid"]:hover:not(:disabled),
+  .booking-v2-theme .booking-nav-btn[data-booking-action="next"]:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--v2-navy) 88%, black);
+    color: hsl(0 0% 100%);
+  }
+
+  .booking-v2-theme .booking-nav-btn[data-variant="outline"]:hover:not(:disabled) {
+    border-color: var(--v2-navy);
+    color: var(--v2-navy);
+    background-color: hsl(0 0% 97%);
+  }
+
+  .booking-v2-theme .booking-calendar [aria-selected="true"] {
+    background-color: var(--v2-navy) !important;
+    color: hsl(0 0% 100%) !important;
+  }
+
+  .booking-v2-theme .booking-calendar button:hover:not([disabled]):not([aria-selected="true"]) {
+    background-color: hsl(0 0% 96%);
+    color: var(--v2-navy);
+  }
+
+  .booking-v2-theme .booking-success-icon {
+    color: var(--v2-navy);
+  }
+
+  .booking-v2-theme > button.rounded-sm:hover {
+    color: var(--v2-navy);
+  }
+
+  .navy-section {
+    --foreground: var(--v2-navy);
+    --muted-foreground: var(--v2-navy-muted);
+    color: var(--foreground);
+  }
+
+  .plaid-pattern {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(90deg, hsl(0 0% 76% / 0.1) 50%, transparent 50%),
+      linear-gradient(0deg, hsl(0 0% 76% / 0.1) 50%, transparent 50%);
+    background-size: 32px 32px;
+  }
+
+  .plaid-pattern-bold {
+    background-color: hsl(48 100% 97%);
+    background-image:
+      linear-gradient(90deg, hsl(48 95% 62% / 0.18) 50%, transparent 50%),
+      linear-gradient(0deg, hsl(0 75% 48% / 0.08) 50%, transparent 50%);
+    background-size: 32px 32px;
+  }
+
+  .recipe-card {
+    background-color: hsl(45 60% 98.5%);
+    background-image:
+      linear-gradient(hsl(355 60% 70% / 0.55), hsl(355 60% 70% / 0.55)),
+      repeating-linear-gradient(0deg, transparent 0 27px, hsl(0 0% 74% / 0.45) 27px 28px);
+    background-size: 100% 1px, 100% 100%;
+    background-position: 0 2.75rem, 0 2.75rem;
+    background-repeat: no-repeat, repeat-y;
+  }
+
+  .houndstooth {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--v2-navy);
+  }
+
+  .houndstooth::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(ellipse 130% 95% at 50% 45%, transparent 35%, rgb(10 22 40 / 0.55) 100%),
+      linear-gradient(108deg, rgb(10 22 40 / 0.55) 0%, rgb(8 16 30 / 0.4) 42%, rgb(55 38 22 / 0.35) 100%),
+      linear-gradient(rgb(10 22 40 / 0.65), rgb(8 16 30 / 0.7)),
+      url('/images/charcuterie-spread.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: saturate(0.72) contrast(1.12) brightness(0.88);
+    transform: scale(1.02);
+  }
+
+  .photo-rustic {
+    filter: saturate(0.84) contrast(1.06) brightness(0.97) sepia(0.08);
+  }
+
+  .photo-rustic-bg {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .photo-rustic-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      118deg,
+      rgb(0 0 0 / 0.06) 0%,
+      transparent 45%,
+      rgb(55 38 22 / 0.08) 100%
+    );
+  }
+
+  .linen-texture {
+    background-color: var(--linen);
+    background-image:
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--kraft) 12%, transparent) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--kraft) 10%, transparent) 0 1px, transparent 1px 5px);
+  }
+}

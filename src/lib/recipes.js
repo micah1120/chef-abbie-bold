@@ -1,0 +1,56 @@
+import { IMAGES } from "./images";
+
+export const RECIPES = [
+  {
+    slug: "coq-au-vin",
+    title: "Sunday Coq au Vin",
+    category: "Main Course",
+    time: "2 hrs 30 min",
+    serves: "6",
+    image: IMAGES.coqAuVin,
+    intro: "My love letter to Julia. A slow Sunday braise that fills the house with the smell of wine, thyme and patience.",
+    ingredients: [
+      "1 whole chicken (about 4 lb), cut into 8 pieces",
+      "6 oz thick-cut bacon, cut into lardons",
+      "1 bottle dry red wine, such as a California Pinot Noir",
+      "2 cups chicken stock",
+      "18 pearl onions, peeled",
+      "8 oz cremini mushrooms, quartered",
+      "3 cloves garlic, smashed",
+      "2 tbsp tomato paste",
+      "4 sprigs fresh thyme and 2 bay leaves",
+      "3 tbsp butter and 2 tbsp flour",
+    ],
+    steps: [
+      "Pat the chicken very dry and season generously with salt and pepper.",
+      "Render the bacon in a Dutch oven until crisp. Remove and brown the chicken in the fat, in batches, until deeply golden.",
+      "Stir in garlic and tomato paste, then add wine, stock, thyme and bay. Return chicken and bacon, cover, and braise at 325°F for 1 1/2 hours.",
+      "Meanwhile, brown the pearl onions and mushrooms in butter until caramelized.",
+      "Mash remaining butter with flour and whisk into the sauce to thicken. Add onions and mushrooms, simmer 10 minutes, and serve with crusty bread.",
+    ],
+  },
+  {
+    slug: "meyer-lemon-tart",
+    title: "Meyer Lemon Tart",
+    category: "Dessert",
+    time: "1 hr 45 min",
+    serves: "8",
+    image: IMAGES.lemonTart,
+    intro: "Made with the Meyer lemons from our backyard tree. Bright, silky and the first thing my children ask for in winter.",
+    ingredients: [
+      "1 pre-baked 9-inch sweet tart shell",
+      "3/4 cup fresh Meyer lemon juice",
+      "1 tbsp Meyer lemon zest",
+      "3/4 cup sugar",
+      "4 eggs plus 2 yolks",
+      "8 tbsp cold butter, cubed",
+      "Powdered sugar for finishing",
+    ],
+    steps: [
+      "Whisk juice, zest, sugar, eggs and yolks in a heavy saucepan.",
+      "Cook over medium-low heat, whisking constantly, until thick enough to coat a spoon.",
+      "Remove from heat and whisk in the butter, one cube at a time, until glossy.",
+      "Strain into the tart shell and chill at least 2 hours. Dust with powdered sugar to serve.",
+    ],
+  },
+];
