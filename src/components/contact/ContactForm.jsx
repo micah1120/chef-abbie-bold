@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
-import { submitInquiry } from "@/lib/submissions";
+import { formErrorMessage, postForm } from "@/lib/formsApi";
 import ServicePicker from "./ServicePicker";
 import LineField from "./LineField";
 import PillLink from "@/components/site/PillLink";
@@ -20,7 +20,7 @@ export default function ContactForm({ initialService, onSent }) {
     setError("");
     setSending(true);
     try {
-      await submitInquiry({
+      await postForm("/api/submit-contact", {
         ...form,
         guest_count: form.guest_count ? Number(form.guest_count) : undefined,
         event_date: form.event_date || undefined,
@@ -28,7 +28,7 @@ export default function ContactForm({ initialService, onSent }) {
       });
       onSent(form.name);
     } catch (err) {
-      setError("Something went wrong sending your note. Please try again.");
+      setError(formErrorMessage(err, "Something went wrong sending your note. Please try again."));
     } finally {
       setSending(false);
     }

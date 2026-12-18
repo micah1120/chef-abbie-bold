@@ -23,6 +23,7 @@ import ClassicContact from '@/pages/Contact'
 import Recipes from '@/pages/Recipes'
 import Blog from '@/pages/Blog'
 import BlogPost from '@/pages/BlogPost'
+import Dashboard from '@/pages/Dashboard'
 
 function App() {
   return (
@@ -30,6 +31,8 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
+          <Route path="login" element={<Dashboard />} />
+          <Route path="dashboard/*" element={<Dashboard />} />
           <Route element={<V2Layout />}>
             <Route index element={<V2Home />} />
             <Route path="about" element={<V2About />} />

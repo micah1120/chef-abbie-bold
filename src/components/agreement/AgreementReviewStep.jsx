@@ -1,7 +1,9 @@
 import { Loader2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import SignaturePad from "./SignaturePad";
+import WorkOrderSheet from "./WorkOrderSheet";
 
-export default function AgreementReviewStep({ terms, signature, setSignature, agreed, setAgreed }) {
+export default function AgreementReviewStep({ terms, workOrder, setSignature, agreed, setAgreed }) {
   if (!terms) return <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>;
   return (
     <div className="space-y-6">
@@ -15,18 +17,11 @@ export default function AgreementReviewStep({ terms, signature, setSignature, ag
           </div>
         ))}
       </div>
-      <div>
-        <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Sign by typing your full legal name</p>
-        <input
-          value={signature}
-          onChange={(e) => setSignature(e.target.value)}
-          placeholder="Your full name"
-          className="w-full bg-transparent border-0 border-b border-border focus:border-foreground focus:outline-none py-2 font-script text-4xl placeholder:font-body placeholder:text-sm placeholder:text-muted-foreground/70"
-        />
-      </div>
+      <WorkOrderSheet order={workOrder} />
+      <SignaturePad onChange={setSignature} />
       <label className="flex items-start gap-3 text-sm cursor-pointer">
         <Checkbox checked={agreed} onCheckedChange={(v) => setAgreed(!!v)} className="mt-1" />
-        <span>I have read and agree to this service agreement, and my typed name is my electronic signature.</span>
+        <span>I have read and agree to this service agreement, and the signature drawn above is my electronic signature.</span>
       </label>
     </div>
   );

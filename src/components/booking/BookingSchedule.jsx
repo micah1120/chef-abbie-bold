@@ -1,16 +1,21 @@
 import { Clock } from "lucide-react";
+import { startOfDay } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 
 const TIMES = ["11:00 AM", "12:30 PM", "2:00 PM", "4:00 PM", "5:30 PM", "6:30 PM", "7:30 PM"];
+
+function isPastDay(day) {
+  return startOfDay(day) < startOfDay(new Date());
+}
 
 export default function BookingSchedule({ date, time, onDate, onTime }) {
   return (
     <div className="grid sm:grid-cols-[auto_1fr] gap-6">
       <div className="booking-calendar rounded-lg border border-border w-fit">
-        <Calendar mode="single" selected={date} onSelect={onDate} disabled={() => true} />
+        <Calendar mode="single" selected={date} onSelect={onDate} disabled={isPastDay} />
       </div>
       <div>
-        <p className="text-xs text-muted-foreground mb-3">Fully booked at the moment — no open dates right now. Please reach out and we'll find a time.</p>
+        <p className="text-xs text-muted-foreground mb-3">Every day is open, including Sunday. Past dates stay closed.</p>
         <p className="text-xs text-muted-foreground flex items-center gap-2 mb-3">
           <Clock className="w-3.5 h-3.5" /> Preferred start time
         </p>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CalendarClock, CalendarHeart, Mail, Sparkles } from "lucide-react";
-import { submitEventNotify } from "@/lib/submissions";
+import { formErrorMessage, postForm } from "@/lib/formsApi";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -17,15 +17,19 @@ export default function V2EventsEmpty() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   async function onSubmit(e) {
     e.preventDefault();
     if (busy || !email.trim()) return;
     setBusy(true);
     try {
-      await submitEventNotify(email.trim());
+      setError("");
+      await postForm("/api/submit-newsletter", { email: email.trim() });
       setSent(true);
       setEmail("");
+    } catch (err) {
+      setError(formErrorMessage(err, "Could not save that email. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -124,7 +128,7 @@ export default function V2EventsEmpty() {
                   initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="mx-auto flex max-w-sm flex-col gap-2 sm:flex-row"
+                  className="mx-auto flex max-w-sm flex-col gap-2 sm:flex-row sm:flex-wrap"
                 >
                   <label className="sr-only" htmlFor="events-notify-email">
                     Email for event updates
@@ -148,6 +152,7 @@ export default function V2EventsEmpty() {
                     <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                     {busy ? "Sending" : "Notify me"}
                   </button>
+                  {error ? <p className="text-sm text-destructive sm:basis-full">{error}</p> : null}
                 </motion.form>
               ) : (
                 <motion.button

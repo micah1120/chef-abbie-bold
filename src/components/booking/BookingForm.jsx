@@ -4,7 +4,7 @@ import { Loader2, User, Mail, Phone, MessageSquare, UtensilsCrossed, CalendarDay
 import StepIndicator from "./StepIndicator";
 
 const STEPS = ["Service", "Day & time", "Details"];
-import { submitInquiry } from "@/lib/submissions";
+import { formErrorMessage, postForm } from "@/lib/formsApi";
 import BookingServices from "./BookingServices";
 import BookingSchedule from "./BookingSchedule";
 import IconField from "./IconField";
@@ -47,15 +47,15 @@ export default function BookingForm({ onSent }) {
     setError("");
     setSending(true);
     try {
-      await submitInquiry({
+      await postForm("/api/submit-booking", {
         ...form,
-        services: [service],
+        service,
         event_date: format(date, "yyyy-MM-dd"),
         event_time: time,
       });
       onSent(form.name);
     } catch (err) {
-      setError("Something went wrong sending your request. Please try again.");
+      setError(formErrorMessage(err, "Something went wrong sending your request. Please try again."));
     } finally {
       setSending(false);
     }
