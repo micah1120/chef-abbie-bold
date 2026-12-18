@@ -4,6 +4,7 @@ import V2PageTitle from "@/components/v2/V2PageTitle";
 import V2Cta from "@/components/v2/V2Cta";
 import V2EventCard from "@/components/v2/V2EventCard";
 import V2EventCardRow from "@/components/v2/V2EventCardRow";
+import V2EventsEmpty from "@/components/v2/V2EventsEmpty";
 import { getEventsByCategory, getUpcomingEvents } from "@/lib/events";
 
 export default function V2Events() {
@@ -21,6 +22,9 @@ export default function V2Events() {
         <CalendarDays className="h-9 w-9 lg:h-12 lg:w-12" strokeWidth={1.75} />
       </V2PageTitle>
 
+      {showingSample ? (
+        <V2EventsEmpty />
+      ) : (
       <section className="px-5 py-7 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-[1400px]">
           <Reveal>
@@ -36,6 +40,7 @@ export default function V2Events() {
           </div>
         </div>
       </section>
+      )}
 
       {hasAppearances ? (
         <section className="px-5 py-7 lg:px-10 lg:py-10">

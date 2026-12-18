@@ -51,7 +51,7 @@ export default function EditorialHero({ v2 = false }) {
           <h1
             className={`relative mt-2 tab:mt-3 pt-[0.8em] font-body font-bold uppercase leading-none tracking-[0.02em] ${
               v2
-                ? "text-[clamp(3.35rem,14.5vw,4.65rem)] leading-[0.9] sm:text-7xl tab:text-6xl lg:text-8xl xl:text-9xl"
+                ? "text-[clamp(2.85rem,12vw,3.9rem)] leading-[0.9] sm:text-6xl tab:text-6xl lg:text-8xl xl:text-9xl"
                 : "text-6xl tab:text-7xl lg:text-9xl text-primary"
             }`}
           >
@@ -79,7 +79,7 @@ export default function EditorialHero({ v2 = false }) {
               </div>
             )}
             <p
-              className={`${v2 ? "font-hand mt-3 text-3xl font-semibold text-primary tab:mt-4 tab:text-4xl lg:text-5xl" : "mt-4 font-heading text-2xl tab:text-3xl"}`}
+              className={`${v2 ? "font-hand mt-3 text-2xl font-semibold text-primary tab:mt-4 tab:text-4xl lg:text-5xl" : "mt-4 font-heading text-2xl tab:text-3xl"}`}
             >
               {v2 ? "Dinner, made personal." : <>Dinner, made <em className="italic">personal.</em></>}
             </p>
@@ -90,7 +90,7 @@ export default function EditorialHero({ v2 = false }) {
               catering to homes across the Bay Area.
             </p>
             <div
-              className={`flex flex-wrap gap-3 justify-center tab:justify-start ${v2 ? "relative z-30 mt-5 tab:mt-8" : "mt-8"}`}
+              className={`hidden flex-wrap gap-3 justify-center tab:flex tab:justify-start ${v2 ? "relative z-30 mt-5 tab:mt-8" : "mt-8"}`}
             >
               <BookChefButton
                 variant="solid"

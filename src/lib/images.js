@@ -30,7 +30,7 @@ export const IMAGES = {
   platedBurrata: img('plated-burrata.png'),
   framedPhoto: img('framed-photo.jpeg'),
   cutoutPortrait: img('cutout-portrait.png'),
-  editorialKitchen: img('editorial-kitchen.png'),
+  editorialKitchen: img('hero-farm-kitchen.jpg'),
   loadingMark: img('loading-mark.jpeg'),
   platedBurrataAlt: img('plated-burrata-alt.png'),
   chefMark: img('chef-a-mark.png'),

@@ -1,4 +1,4 @@
-import { Home, Heart, UtensilsCrossed, CalendarDays, ChefHat } from "lucide-react";
+import { Home, Heart, UtensilsCrossed, CalendarDays, Send } from "lucide-react";
 import FilmCameraIcon from "@/components/site/FilmCameraIcon";
 import { IMAGES } from "@/lib/images";
 
@@ -11,5 +11,5 @@ export const V2_NAV = [
   { label: "Food", to: "/food", icon: UtensilsCrossed },
   { label: "Media", to: "/media", icon: FilmCameraIcon },
   { label: "Events", to: "/events", icon: CalendarDays },
-  { label: "Book Chef", to: "/contact", icon: ChefHat },
+  { label: "Book Chef", to: "/contact", icon: Send },
 ];
