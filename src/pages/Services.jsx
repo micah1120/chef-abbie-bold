@@ -13,7 +13,7 @@ export default function Services() {
             <h2 className="text-3xl md:text-5xl">Menus for Every Occasion</h2>
             <p className="mt-4 text-sm text-muted-foreground leading-7">Choose the experience that fits your gathering, and I'll take care of the rest.</p>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {SERVICES.map((s, i) => <ServiceCard key={s.key} service={s} index={i} />)}
           </div>
         </div>

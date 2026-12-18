@@ -7,7 +7,7 @@ export default function ServicePicker({ value, onChange }) {
 
   return (
     <div className="flex flex-wrap gap-3">
-      {[...SERVICES, { key: "special_event", title: "Special Event or Appearance" }].map((s) => {
+      {SERVICES.map((s) => {
         const on = value.includes(s.key);
         return (
           <button

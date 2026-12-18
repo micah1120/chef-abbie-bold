@@ -9,7 +9,8 @@ import { IMAGES } from "@/lib/images";
 
 export default function Contact() {
   const param = new URLSearchParams(window.location.search).get("service");
-  const initial = SERVICES.some((s) => s.key === param) ? param : null;
+  const key = param === "special_event" ? "special_appearance" : param;
+  const initial = SERVICES.some((s) => s.key === key) ? key : null;
   const [sentTo, setSentTo] = useState(null);
 
   return (

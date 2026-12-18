@@ -19,6 +19,22 @@ const SCOPE = {
     scope: "Chef will plan personalized weekly menus, shop for ingredients, and prepare labeled meals with reheating notes for the agreed number of days each week.",
     fees: "Weekly meals are $22 per portion for the agreed menu, which includes groceries and reheating notes. A separate cook visit, when scheduled on its own, is $125. The first week's portions are paid in advance to start service, and later weeks are billed before the cook day.",
   },
+  special_appearance: {
+    title: "Special Appearance",
+    intro: 'This Service Agreement ("Agreement") is entered into between Chef Abigail Serbins ("Chef") and the client named below ("Client") for a special appearance in the State of California. This page does not set a price.',
+    sections: [
+      { heading: "1. The Appearance", body: "Chef will appear at the event named in the work order. The appearance may be a cooking demonstration, a tasting, a talk, a guest-chef turn, or a similar public or private engagement. Client and Chef will confirm the format, city, date, start time, and length in writing before the date. Chef provides the culinary presentation. Client provides the venue, the guests, and any stage, power, water, or demo setup described in the notes." },
+      { heading: "2. Fee", body: "No fee is stated in this Agreement. The appearance fee, travel outside the San Francisco Bay Area, and the payment schedule are confirmed in a separate written quote before the date is reserved. Nothing on this page charges a card or sets a deposit." },
+      { heading: "3. Audience", body: "Client will share the expected audience or party size for planning. That count does not set the fee. Private guest lists, household details, and other non-public information about the event stay confidential, and neither party will publish them without written consent." },
+      { heading: "4. Date Changes", body: "Either party may ask to move the date in writing. Chef will make a reasonable effort to offer another date. If the venue cannot host the appearance, or if events beyond either party's control make it impossible, the appearance is rescheduled rather than treated as complete." },
+      { heading: "5. Cancellation", body: "Client may cancel in writing. Any cancellation amount is only an amount stated later in the written quote. This Agreement alone does not create a cancellation charge." },
+      { heading: "6. Venue", body: "Client will provide a safe working space at the California venue, with access at the agreed time. Chef is not responsible for faults in equipment that was already on site." },
+      { heading: "7. Name and Likeness", body: "Client may credit Chef Abigail Serbins for this appearance. Client will not use Chef's name, image, or television appearances to advertise any other product, place, or event without written consent. Chef may photograph the food, not the guests, for a portfolio unless Client requests otherwise in writing." },
+      { heading: "8. Food and Samples", body: "Chef follows professional food-safety practices during the appearance. Client will disclose allergies that Chef should plan around. Once food has been served or offered for tasting, Client is responsible for its handling." },
+      { heading: "9. California Law", body: "This Agreement is governed by the laws of the State of California. Chef's liability is limited to fees actually paid for this appearance. Neither party is liable for delays caused by events beyond their reasonable control." },
+      { heading: "10. Acceptance", body: "By signing below, Client confirms they have read, understood, and agree to this Agreement. The signature drawn on this page is Client's electronic signature. The fee is not part of this signature and will be confirmed separately." },
+    ],
+  },
 };
 
 export const SERVICE_KEYS = Object.keys(SCOPE);
@@ -26,6 +42,14 @@ export const SERVICE_KEYS = Object.keys(SCOPE);
 export function getTerms(service) {
   const s = SCOPE[service];
   if (!s) return null;
+  if (s.sections) {
+    return {
+      title: `${s.title} Service Agreement`,
+      serviceTitle: s.title,
+      intro: s.intro,
+      sections: s.sections,
+    };
+  }
   return {
     title: `${s.title} Service Agreement`,
     serviceTitle: s.title,

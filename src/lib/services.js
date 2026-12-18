@@ -1,7 +1,17 @@
-import { ChefHat, UtensilsCrossed, GraduationCap, CalendarHeart } from "lucide-react";
+import { ChefHat, UtensilsCrossed, GraduationCap, CalendarHeart, Mic } from "lucide-react";
 import { IMAGES } from "./images";
 
 const ALL_SERVICES = [
+  {
+    key: "special_appearance",
+    title: "Special Appearance",
+    icon: Mic,
+    image: IMAGES.abbieFoodNetwork,
+    tagline: "Demos, talks, and guest spots",
+    where: "Your venue, California",
+    blurb: "Chef Abbie on site for a cooking demo, a tasting, a talk, or a guest-chef turn at a private or public event.",
+    details: ["Cooking demonstrations and tastings", "Talks and brand appearances", "Guest-chef turns", "Private events and festivals"],
+  },
   {
     key: "private_chef",
     title: "Private Chef",

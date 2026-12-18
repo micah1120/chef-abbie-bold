@@ -26,7 +26,7 @@ export default function ServiceCard({ service, index }) {
         <div className="mt-auto pt-6">
           <div className="pt-5 border-t border-border grid grid-cols-2 gap-4">
             <div><p className="font-heading text-base">Ideal for</p><p className="text-xs text-muted-foreground">{service.tagline}</p></div>
-            <div><p className="font-heading text-base">Where</p><p className="text-xs text-muted-foreground">Your home, Bay Area</p></div>
+            <div><p className="font-heading text-base">Where</p><p className="text-xs text-muted-foreground">{service.where || "Your home, Bay Area"}</p></div>
           </div>
           <BookChefButton className="w-full mt-6">Book Chef</BookChefButton>
         </div>

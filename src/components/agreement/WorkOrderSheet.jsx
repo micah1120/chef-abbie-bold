@@ -23,18 +23,26 @@ export default function WorkOrderSheet({ order, signatureUrl }) {
         ))}
       </dl>
       <p className="mt-4 text-sm">{order.line}</p>
-      <p className="mt-1 text-sm">{order.billedGuests} guests × {formatUsd(order.rateUsd)}</p>
-      {order.billedGuests > order.guests ? (
-        <p className="mt-1 text-sm text-muted-foreground">
-          Head count entered: {order.guests}. Billed at the {order.minimum}-guest minimum.
-        </p>
-      ) : null}
+      {order.unpriced ? (
+        <p className="mt-1 text-sm">Expected audience: {order.guests}</p>
+      ) : (
+        <>
+          <p className="mt-1 text-sm">{order.billedGuests} guests × {formatUsd(order.rateUsd)}</p>
+          {order.billedGuests > order.guests ? (
+            <p className="mt-1 text-sm text-muted-foreground">
+              Head count entered: {order.guests}. Billed at the {order.minimum}-guest minimum.
+            </p>
+          ) : null}
+        </>
+      )}
       <p className="mt-2 text-sm text-muted-foreground leading-6">{order.detail}</p>
-      <dl className="mt-4 space-y-1 text-sm">
-        <div className="flex justify-between gap-4"><dt>Subtotal</dt><dd>{formatUsd(order.subtotalUsd)}</dd></div>
-        <div className="flex justify-between gap-4 font-medium"><dt>Deposit due</dt><dd>{formatUsd(order.depositUsd)}</dd></div>
-        <div className="flex justify-between gap-4 font-medium"><dt>Balance due</dt><dd>{formatUsd(order.balanceUsd)}</dd></div>
-      </dl>
+      {order.unpriced ? null : (
+        <dl className="mt-4 space-y-1 text-sm">
+          <div className="flex justify-between gap-4"><dt>Subtotal</dt><dd>{formatUsd(order.subtotalUsd)}</dd></div>
+          <div className="flex justify-between gap-4 font-medium"><dt>Deposit due</dt><dd>{formatUsd(order.depositUsd)}</dd></div>
+          <div className="flex justify-between gap-4 font-medium"><dt>Balance due</dt><dd>{formatUsd(order.balanceUsd)}</dd></div>
+        </dl>
+      )}
       <p className="mt-3 text-sm text-muted-foreground leading-6">{order.depositNote} {order.balanceNote}</p>
       {order.notes ? <p className="mt-3 text-sm"><span className="text-muted-foreground">Notes. </span>{order.notes}</p> : null}
       {typeof signatureUrl === "string" && signatureUrl.startsWith("data:image/png") ? (

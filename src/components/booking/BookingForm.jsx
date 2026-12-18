@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import { Loader2, User, Mail, Phone, MessageSquare, UtensilsCrossed, CalendarDays, Contact, ArrowLeft, ArrowRight } from "lucide-react";
+import { Loader2, User, Mail, Phone, MessageSquare, UtensilsCrossed, CalendarDays, Contact, ArrowLeft, ArrowRight, Users, MapPin } from "lucide-react";
 import StepIndicator from "./StepIndicator";
 
 const STEPS = ["Service", "Day & time", "Details"];
@@ -24,7 +24,7 @@ export default function BookingForm({ onSent }) {
   const [service, setService] = useState("");
   const [date, setDate] = useState();
   const [time, setTime] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", guest_count: "", location: "", message: "" });
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
@@ -44,12 +44,17 @@ export default function BookingForm({ onSent }) {
   const submit = async (e) => {
     e.preventDefault();
     if (step < 2) return next();
+    if (!form.guest_count || Number(form.guest_count) < 1 || !form.location.trim()) {
+      return setError("Please enter the number of guests and the city.");
+    }
     setError("");
     setSending(true);
     try {
       await postForm("/api/submit-booking", {
         ...form,
         service,
+        guest_count: Number(form.guest_count),
+        location: form.location.trim(),
         event_date: format(date, "yyyy-MM-dd"),
         event_time: time,
       });
@@ -75,6 +80,8 @@ export default function BookingForm({ onSent }) {
           <IconField icon={User} required value={form.name} onChange={set("name")} placeholder="Your name" />
           <IconField icon={Mail} type="email" required value={form.email} onChange={set("email")} placeholder="Email" />
           <IconField icon={Phone} type="tel" value={form.phone} onChange={set("phone")} placeholder="Phone" />
+          <IconField icon={Users} type="number" min="1" required value={form.guest_count} onChange={set("guest_count")} placeholder="Number of guests" />
+          <IconField icon={MapPin} required value={form.location} onChange={set("location")} placeholder="City" />
           <IconField icon={MessageSquare} as="textarea" rows={2} value={form.message} onChange={set("message")} placeholder="A short note (optional)" />
         </div>
       </Step>}

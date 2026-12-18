@@ -2,7 +2,7 @@ import { SERVICES } from "@/lib/services";
 
 export default function BookingServices({ value, onChange }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
       {SERVICES.map(({ key, title, tagline, icon: Icon }) => {
         const on = value === key;
         return (

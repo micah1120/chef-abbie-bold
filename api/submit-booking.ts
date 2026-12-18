@@ -27,11 +27,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const email = text(body.email)
   const phone = text(body.phone)
   const notes = text(body.message) || text(body.notes)
+  const location = text(body.location)
+  const guestCount = Number(body.guest_count)
   const eventDate = text(body.event_date)
   const eventTime = toPgTime(text(body.event_time))
 
   if (!service || !name || !email || !/^\d{4}-\d{2}-\d{2}$/.test(eventDate) || !eventTime) {
     return res.status(400).json({ error: 'Service, name, email, date, and time are required' })
+  }
+  if (!Number.isInteger(guestCount) || guestCount < 1 || !location) {
+    return res.status(400).json({ error: 'Guest count and city are required' })
   }
 
   const stored = await insertBookingRequest({
@@ -42,6 +47,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     email,
     phone: phone || undefined,
     notes: notes || undefined,
+    guest_count: guestCount,
+    location,
   })
   if (!stored.stored) return res.status(500).json({ error: 'Could not save booking request' })
 

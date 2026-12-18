@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildWorkOrder, workOrderText } from "./workOrder";
+import { getTerms } from "./agreementTerms";
+import { buildWorkOrder, workOrderHtml, workOrderText } from "./workOrder";
 
 describe("buildWorkOrder", () => {
   it("prices a private chef dinner by head count", () => {
@@ -47,5 +48,18 @@ describe("buildWorkOrder", () => {
     expect(text).toContain("Alex Rivera");
     expect(text).toContain("4 guests × $175");
     expect(text).toContain("Deposit due: $350");
+  });
+
+  it("writes a special appearance without a price", () => {
+    const order = buildWorkOrder({ service: "special_appearance", guest_count: 40, client_name: "Alex Rivera" });
+    const text = workOrderText(order);
+    const terms = getTerms("special_appearance");
+    const agreement = [terms.intro, ...terms.sections.map((section) => section.body)].join(" ");
+    expect(order.unpriced).toBe(true);
+    expect(text).toContain("Expected audience: 40");
+    expect(text).not.toMatch(/\$\d/);
+    expect(workOrderHtml(order)).not.toMatch(/\$\d/);
+    expect(agreement).not.toMatch(/\$\d/);
+    expect(agreement).toMatch(/California/);
   });
 });

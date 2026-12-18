@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 const SOCIAL = [
-  { label: "Instagram", href: "https://www.instagram.com/", icon: Instagram },
-  { label: "Facebook", href: "https://www.facebook.com/", icon: Facebook },
+  { label: "Instagram", href: siteConfig.social.instagram, icon: Instagram },
+  { label: "Facebook", href: siteConfig.social.facebook, icon: Facebook },
 ];
 
 export default function V2MenuSocial({ className = "" }) {

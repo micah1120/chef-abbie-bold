@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { inquiryForm } from "@/lib/agreementInvite";
 import { postForm } from "@/lib/formsApi";
-import { getTerms } from "@/lib/agreementTerms";
+import { SERVICE_KEYS, getTerms } from "@/lib/agreementTerms";
 import { buildWorkOrder } from "@/lib/workOrder";
 import StepIndicator from "@/components/booking/StepIndicator";
 import PillLink from "@/components/site/PillLink";
@@ -10,11 +12,43 @@ import AgreementReviewStep from "./AgreementReviewStep";
 import AgreementDone from "./AgreementDone";
 
 const STEPS = ["Details", "Agreement", "Work order"];
-const EMPTY = { service: "", menu_style: "", client_name: "", email: "", phone: "", event_date: "", guest_count: "", location: "", notes: "" };
+const EMPTY = { service: "", menu_style: "", client_name: "", email: "", phone: "", event_date: "", event_time: "", guest_count: "", location: "", notes: "", booking_id: "" };
+const BOOKING_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function fromInvite(params) {
+  const service = params.get("service") || "";
+  return {
+    ...EMPTY,
+    service: SERVICE_KEYS.includes(service) ? service : "",
+    client_name: params.get("name") || "",
+    email: params.get("email") || "",
+    phone: params.get("phone") || "",
+    event_date: params.get("date") || "",
+    notes: params.get("notes") || "",
+  };
+}
+
+function clockTime(value) {
+  const match = String(value || "").match(/^(\d{2}):(\d{2})/);
+  if (!match) return "";
+  const hour = Number(match[1]);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  return `${hour % 12 || 12}:${match[2]} ${suffix}`;
+}
+
+function errorText(error, fallback) {
+  if (typeof error === "string" && error.trim()) return error;
+  if (typeof error?.message === "string" && error.message.trim() && error.message !== "[object Object]") return error.message;
+  return fallback;
+}
 
 export default function AgreementFlow() {
+  const [params] = useSearchParams();
+  const bookingId = params.get("booking") || "";
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState(() => fromInvite(params));
+  const [loadingInquiry, setLoadingInquiry] = useState(() => BOOKING_ID.test(bookingId));
+  const [fromInquiry, setFromInquiry] = useState(false);
   const [terms, setTerms] = useState(null);
   const [signature, setSignature] = useState("");
   const [agreed, setAgreed] = useState(false);
@@ -22,6 +56,35 @@ export default function AgreementFlow() {
   const [emailStatus, setEmailStatus] = useState("failed");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!BOOKING_ID.test(bookingId)) return undefined;
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await fetch(`/api/agreement-invite?booking=${encodeURIComponent(bookingId)}`, {
+          headers: { Accept: "application/json" },
+        });
+        const type = response.headers.get("content-type") || "";
+        const data = type.includes("application/json") ? await response.json().catch(() => null) : null;
+        if (cancelled) return;
+        if (!response.ok || !data?.ok) {
+          setError(errorText(data?.error, "That inquiry could not be loaded. You can still enter the details below."));
+          return;
+        }
+        setForm((current) => ({ ...current, ...inquiryForm(data.inquiry), menu_style: current.menu_style }));
+        setFromInquiry(true);
+        setError("");
+      } catch {
+        if (!cancelled) setError("That inquiry could not be loaded. You can still enter the details below.");
+      } finally {
+        if (!cancelled) setLoadingInquiry(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [bookingId]);
 
   const workOrder = buildWorkOrder({
     ...form,
@@ -47,6 +110,7 @@ export default function AgreementFlow() {
     try {
       const data = await postForm("/api/submit-agreement", {
         ...form,
+        booking_id: form.booking_id,
         client_name: form.client_name.trim(),
         email: form.email.trim(),
         guest_count: Number(form.guest_count),
@@ -78,6 +142,12 @@ export default function AgreementFlow() {
   return (
     <div className="space-y-6">
       <StepIndicator steps={STEPS} current={step} />
+      {step === 0 && fromInquiry ? (
+        <p className="text-sm text-muted-foreground">
+          These details are from your inquiry{clockTime(form.event_time) ? `, requested for ${clockTime(form.event_time)}` : ""}. Change anything that needs updating, then review the agreement.
+        </p>
+      ) : null}
+      {step === 0 && loadingInquiry ? <p className="text-sm">Loading your inquiry…</p> : null}
       {step === 0 && <ClientDetailsStep form={form} setForm={setForm} />}
       {step === 1 && (
         <AgreementReviewStep
@@ -93,7 +163,7 @@ export default function AgreementFlow() {
       {step < 2 && (
         <div className="flex items-center justify-between gap-3 pt-2">
           {step === 1 ? <PillLink onClick={() => { setError(""); setStep(0); }} disabled={busy}><ArrowLeft className="w-4 h-4" /> Back</PillLink> : <span />}
-          {step === 0 && <PillLink variant="solid" onClick={toAgreement}>Review Agreement <ArrowRight className="w-4 h-4" /></PillLink>}
+          {step === 0 && <PillLink variant="solid" onClick={toAgreement} disabled={loadingInquiry}>Review Agreement <ArrowRight className="w-4 h-4" /></PillLink>}
           {step === 1 && (
             <PillLink variant="solid" onClick={sign} disabled={busy || !terms}>
               {busy && <Loader2 className="w-4 h-4 animate-spin" />} Sign Agreement

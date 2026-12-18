@@ -11,7 +11,7 @@ export default function SignatureServices() {
         <p className="text-[11px] tracking-[0.3em] uppercase text-muted-foreground">What I Offer</p>
         <h2 className="mt-3 text-4xl md:text-5xl">Signature Experiences</h2>
       </Reveal>
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {SERVICES.map((s, i) => (
           <Reveal key={s.key} delay={i * 0.1}>
             <Link to="/services" className="group block">

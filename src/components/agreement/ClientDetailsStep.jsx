@@ -52,7 +52,9 @@ export default function ClientDetailsStep({ form, setForm }) {
         <IconField icon={MapPin} value={form.location} onChange={set("location")} placeholder="Event address or city" />
       </div>
       <IconField icon={MessageSquare} as="textarea" rows={2} value={form.notes} onChange={set("notes")} placeholder="Allergies, preferences or special requests" />
-      {quote ? (
+      {quote?.unpriced ? (
+        <p className="text-sm">The fee for this appearance is confirmed later. This page does not set a price.</p>
+      ) : quote ? (
         <p className="text-sm">
           Estimated total {formatUsd(quote.subtotalUsd)} · deposit {formatUsd(quote.depositUsd)}
           {quote.billedGuests > quote.guests ? ` · billed at the ${quote.minimum}-guest minimum` : ""}

@@ -17,7 +17,8 @@ export const siteConfig = {
     { label: 'Book Chef', href: '/contact' },
   ],
   social: {
-    instagram: 'https://www.instagram.com/',
+    instagram: 'https://www.instagram.com/chefmarieabigail/',
+    facebook: 'https://www.facebook.com/abigail.greenberg.7',
   },
   appName: env.appName,
 } as const

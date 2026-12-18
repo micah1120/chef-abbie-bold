@@ -2,14 +2,15 @@ import { useCallback, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Instagram, Facebook, ChefHat } from "lucide-react";
 import BookingDialog from "@/components/booking/BookingDialog";
+import { siteConfig } from "@/config/site";
 import { V2_NAV } from "@/lib/v2nav";
 import { IMAGES } from "@/lib/images";
 
 const RAIL_MARK = IMAGES.loadingMark;
 
 const SOCIAL = [
-  { label: "Instagram", href: "https://www.instagram.com/", icon: Instagram },
-  { label: "Facebook", href: "https://www.facebook.com/", icon: Facebook },
+  { label: "Instagram", href: siteConfig.social.instagram, icon: Instagram },
+  { label: "Facebook", href: siteConfig.social.facebook, icon: Facebook },
 ];
 
 function RailTip() {

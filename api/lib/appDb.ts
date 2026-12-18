@@ -19,6 +19,8 @@ export type BookingRow = {
   email: string
   phone?: string
   notes?: string
+  guest_count?: number
+  location?: string
 }
 
 export type AgreementRow = {
@@ -71,7 +73,7 @@ export async function insertBookingRequest(row: BookingRow): Promise<{ stored: b
 
   const { error } = await supabase.from('booking_requests').insert({
     service: row.service,
-    party_size: 'small',
+    party_size: row.guest_count ? String(row.guest_count) : 'small',
     event_date: row.event_date,
     event_time: row.event_time,
     name: row.name,
@@ -79,7 +81,7 @@ export async function insertBookingRequest(row: BookingRow): Promise<{ stored: b
     last_name: names.last_name,
     email: row.email,
     phone: row.phone?.trim() || null,
-    notes: row.notes?.trim() || null,
+    notes: [row.location?.trim() ? `City: ${row.location.trim()}` : '', row.notes?.trim() || ''].filter(Boolean).join('\n') || null,
     status: 'new',
   })
 
@@ -109,11 +111,13 @@ export async function insertSignedAgreement(row: AgreementRow & {
   menu_style?: string
   subtotal_usd?: number
   deposit_usd?: number
+  booking_request_id?: string
 }): Promise<{ stored: boolean; id?: string }> {
   const supabase = getSupabaseAdmin()
   if (!supabase) return { stored: false }
 
   const { data, error } = await supabase.from('signed_agreements').insert({
+    booking_request_id: row.booking_request_id || null,
     service: row.service,
     tier: row.menu_style || null,
     guest_count: row.guest_count ?? null,

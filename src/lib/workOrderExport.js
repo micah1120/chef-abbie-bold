@@ -35,12 +35,14 @@ function orderLines(order) {
     order.location ? { text: `Location: ${order.location}`, size: 11, style: "normal", gap: 8 } : { text: "", size: 11, gap: 8 },
     { text: order.serviceTitle, size: 14, style: "bold", gap: 2 },
     { text: order.line, size: 12, style: "normal", gap: 2 },
-    { text: `${order.billedGuests} guests × ${formatUsd(order.rateUsd)}`, size: 12, style: "normal", gap: 2 },
-    minimum ? { text: minimum, size: 11, style: "italic", gap: 4 } : null,
+    order.unpriced
+      ? { text: `Expected audience: ${order.guests}`, size: 12, style: "normal", gap: 2 }
+      : { text: `${order.billedGuests} guests × ${formatUsd(order.rateUsd)}`, size: 12, style: "normal", gap: 2 },
+    !order.unpriced && minimum ? { text: minimum, size: 11, style: "italic", gap: 4 } : null,
     { text: order.detail, size: 11, style: "normal", gap: 10 },
-    { text: `Subtotal: ${formatUsd(order.subtotalUsd)}`, size: 12, style: "normal", gap: 2 },
-    { text: `Deposit due: ${formatUsd(order.depositUsd)}`, size: 12, style: "bold", gap: 2 },
-    { text: `Balance due: ${formatUsd(order.balanceUsd)}`, size: 12, style: "bold", gap: 6 },
+    order.unpriced ? null : { text: `Subtotal: ${formatUsd(order.subtotalUsd)}`, size: 12, style: "normal", gap: 2 },
+    order.unpriced ? null : { text: `Deposit due: ${formatUsd(order.depositUsd)}`, size: 12, style: "bold", gap: 2 },
+    order.unpriced ? null : { text: `Balance due: ${formatUsd(order.balanceUsd)}`, size: 12, style: "bold", gap: 6 },
     { text: order.depositNote, size: 11, style: "italic", gap: 2 },
     { text: order.balanceNote, size: 11, style: "italic", gap: 8 },
     order.notes ? { text: `Notes: ${order.notes}`, size: 11, style: "normal", gap: 8 } : null,
@@ -88,12 +90,12 @@ table{border-collapse:collapse;margin-top:12px}td{padding:3px 18px 3px 0}</style
 <p><b>${esc(order.clientName)}</b><br>${esc(order.email)}${order.phone ? `<br>${esc(order.phone)}` : ""}
 ${order.eventDate ? `<br>Date: ${esc(order.eventDate)}` : ""}${order.location ? `<br>${esc(order.location)}` : ""}</p>
 <h2>${esc(order.serviceTitle)}</h2>
-<p>${esc(order.line)}<br>${order.billedGuests} guests × ${esc(formatUsd(order.rateUsd))}</p>
-${minimum}
+<p>${esc(order.line)}<br>${order.unpriced ? `Expected audience: ${order.guests}` : `${order.billedGuests} guests × ${esc(formatUsd(order.rateUsd))}`}</p>
+${order.unpriced ? "" : minimum}
 <p class="m">${esc(order.detail)}</p>
-<table><tr><td>Subtotal</td><td>${esc(formatUsd(order.subtotalUsd))}</td></tr>
+${order.unpriced ? "" : `<table><tr><td>Subtotal</td><td>${esc(formatUsd(order.subtotalUsd))}</td></tr>
 <tr><td>Deposit due</td><td>${esc(formatUsd(order.depositUsd))}</td></tr>
-<tr><td>Balance due</td><td>${esc(formatUsd(order.balanceUsd))}</td></tr></table>
+<tr><td>Balance due</td><td>${esc(formatUsd(order.balanceUsd))}</td></tr></table>`}
 <p>${esc(order.depositNote)}</p><p>${esc(order.balanceNote)}</p>
 ${order.notes ? `<p><b>Notes.</b> ${esc(order.notes)}</p>` : ""}
 ${order.signatureName ? `<p class="m">Signed by ${esc(order.signatureName)}</p>` : ""}

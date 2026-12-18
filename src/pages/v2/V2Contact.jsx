@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { CalendarDays } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
+import GhostTitle, { ghostTitleDelay } from "@/components/site/GhostTitle";
 import Reveal from "@/components/site/Reveal";
 import { SERVICES } from "@/lib/services";
 import V2Watermark from "@/components/v2/V2Watermark";
@@ -13,8 +13,8 @@ const MOBILE_PHOTO = IMAGES.abbieBuffet;
 
 export default function V2Contact() {
   const param = new URLSearchParams(window.location.search).get("service");
-  const initial =
-    SERVICES.some((s) => s.key === param) || param === "special_event" ? param : null;
+  const key = param === "special_event" ? "special_appearance" : param;
+  const initial = SERVICES.some((s) => s.key === key) ? key : null;
   const [sentTo, setSentTo] = useState(null);
 
   return (
@@ -26,14 +26,10 @@ export default function V2Contact() {
         <div className="flex min-h-[calc(16rem+50px)] flex-1 flex-col justify-start px-5 pb-[82px] pt-[65px] lg:min-h-0 lg:h-[calc(25dvh+100px)] lg:flex-none lg:justify-center lg:px-10 lg:pb-0 lg:pt-0">
           <CalendarDays className="h-9 w-9 shrink-0 text-white lg:h-12 lg:w-12" strokeWidth={1.75} />
           <p className="font-label mt-2 text-white">Contact</p>
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-full font-body text-[18vw] font-bold uppercase leading-[0.88] tracking-tight text-white lg:text-[clamp(2.5rem,10vw,4.5rem)]"
-          >
-            Book Chef Abbie<span>.</span>
-          </motion.h1>
+          <h1 className="mt-4 max-w-full font-body text-[18vw] font-bold uppercase leading-[0.88] tracking-tight text-white lg:text-[clamp(2.15rem,7vw,3.4rem)]">
+            <GhostTitle text="Book Chef" className="block" />
+            <GhostTitle text="Abbie." start={ghostTitleDelay("Book Chef")} className="block" />
+          </h1>
           <div className="mt-4 h-2 w-24 shrink-0 bg-primary" />
         </div>
       </section>

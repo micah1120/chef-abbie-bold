@@ -1,8 +1,8 @@
-/** Soft navy marker highlight behind type. */
+/** Light blue marker highlight behind type. */
 export function V2Highlight({ children, className = "" }) {
   return (
     <span
-      className={`font-hand box-decoration-clone bg-primary/12 px-[0.2em] py-[0.08em] text-[1.08em] font-semibold leading-none text-primary [box-decoration-break:clone] ${className}`.trim()}
+      className={`font-hand box-decoration-clone bg-[hsl(204_85%_92%)] px-[0.2em] py-[0.08em] text-[1.08em] font-semibold leading-none text-primary [box-decoration-break:clone] ${className}`.trim()}
     >
       {children}
     </span>

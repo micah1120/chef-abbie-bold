@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import BookChefButton from "@/components/booking/BookChefButton";
+import GhostTitle, { ghostTitleDelay } from "@/components/site/GhostTitle";
 import V2ShareFab from "@/components/v2/V2ShareFab";
 
 const CREDS = ["Le Cordon Bleu", "Food Network", "Carême Medal"];
@@ -12,8 +13,11 @@ export default function V2HomePanel() {
       <div aria-hidden="true" />
       <div>
         <h1 className="font-body font-bold uppercase leading-[0.84] tracking-tight text-[19vw] lg:text-[9.5vw]">
-          <motion.span {...up(0.15)} className="block">Chef</motion.span>
-          <motion.span {...up(0.25)} className="block">Abbie<span className="text-white">.</span></motion.span>
+          <GhostTitle text="Chef" className="block" />
+          <span className="block">
+            <GhostTitle text="Abbie" start={ghostTitleDelay("Chef")} />
+            <GhostTitle text="." start={ghostTitleDelay("Abbie", ghostTitleDelay("Chef"))} className="text-white" />
+          </span>
         </h1>
         <motion.p {...up(0.4)} className="font-hand mt-3 text-3xl font-semibold lg:mt-6 lg:text-5xl">
           Dinner, made personal.

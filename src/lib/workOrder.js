@@ -34,6 +34,15 @@ const SERVICES = {
     rateUsd: 22,
     balanceNote: "Later weeks are billed before the cook day.",
   },
+  special_appearance: {
+    title: "Special Appearance",
+    line: "Appearance, demo, or guest-chef event",
+    detail: "A cooking demonstration, tasting, talk, or guest-chef turn. The fee is confirmed in writing before the date is reserved.",
+    minimum: 1,
+    unpriced: true,
+    depositNote: "The fee is not set on this page. No card is charged from this page.",
+    balanceNote: "Payment timing is set when the fee is confirmed.",
+  },
 };
 
 export function formatUsd(amount) {
@@ -85,6 +94,8 @@ export function buildWorkOrder(input) {
     rateUsd = privateChefRate(Math.max(guests, service.minimum));
   }
 
+  const priced = service.unpriced ? null : money(input, guests, service.minimum, rateUsd);
+
   return {
     id: input.id || "",
     service: input.service,
@@ -94,7 +105,8 @@ export function buildWorkOrder(input) {
     line,
     detail: service.detail,
     balanceNote: service.balanceNote,
-    depositNote: "A 50% deposit reserves the date. No card is charged from this page.",
+    depositNote: service.depositNote || "A 50% deposit reserves the date. No card is charged from this page.",
+    unpriced: Boolean(service.unpriced),
     clientName: String(input.client_name || input.signer_name || "").trim(),
     email: String(input.email || input.signer_email || "").trim(),
     phone: String(input.phone || "").trim(),
@@ -103,7 +115,15 @@ export function buildWorkOrder(input) {
     notes: String(input.notes || "").trim(),
     signatureName: String(input.signature_name || input.signer_name || "").trim(),
     signedAt: input.signed_at || "",
-    ...money(input, guests, service.minimum, rateUsd),
+    ...(priced || {
+      guests,
+      billedGuests: guests,
+      minimum: service.minimum,
+      rateUsd: 0,
+      subtotalUsd: 0,
+      depositUsd: 0,
+      balanceUsd: 0,
+    }),
   };
 }
 
@@ -123,13 +143,13 @@ export function workOrderText(order) {
     "",
     order.serviceTitle,
     order.menuLabel ? `Menu: ${order.line}` : order.line,
-    `${order.billedGuests} guests × ${formatUsd(order.rateUsd)}`,
-    order.billedGuests > order.guests ? `Head count entered: ${order.guests}. Billed at the ${order.minimum}-guest minimum.` : "",
+    order.unpriced ? `Expected audience: ${order.guests}` : `${order.billedGuests} guests × ${formatUsd(order.rateUsd)}`,
+    !order.unpriced && order.billedGuests > order.guests ? `Head count entered: ${order.guests}. Billed at the ${order.minimum}-guest minimum.` : "",
     order.detail,
     "",
-    `Subtotal: ${formatUsd(order.subtotalUsd)}`,
-    `Deposit due: ${formatUsd(order.depositUsd)}`,
-    `Balance due: ${formatUsd(order.balanceUsd)}`,
+    order.unpriced ? "" : `Subtotal: ${formatUsd(order.subtotalUsd)}`,
+    order.unpriced ? "" : `Deposit due: ${formatUsd(order.depositUsd)}`,
+    order.unpriced ? "" : `Balance due: ${formatUsd(order.balanceUsd)}`,
     order.depositNote,
     order.balanceNote,
     order.notes ? `Notes: ${order.notes}` : "",
@@ -150,23 +170,26 @@ export function workOrderHtml(order) {
     ["Date", order.eventDate],
     ["Location", order.location],
   ].filter(([, value]) => value).map(([label, value]) => row(label, value)).join("");
-  const minimum = order.billedGuests > order.guests
+  const minimum = !order.unpriced && order.billedGuests > order.guests
     ? `<p style="margin:8px 0 0;color:#5c6b7a">Head count entered: ${order.guests}. Billed at the ${order.minimum}-guest minimum.</p>`
     : "";
+  const charge = order.unpriced
+    ? `<p style="margin:4px 0 0">Expected audience: ${order.guests}</p>`
+    : `<p style="margin:4px 0 0">${order.billedGuests} guests × ${esc(formatUsd(order.rateUsd))}</p>
+${minimum}
+<table style="border-collapse:collapse;margin-top:18px">
+${row("Subtotal", formatUsd(order.subtotalUsd))}
+${row("Deposit due", formatUsd(order.depositUsd))}
+${row("Balance due", formatUsd(order.balanceUsd))}
+</table>`;
   return `<div style="font-family:Georgia,serif;color:#1f3a5f;line-height:1.5">
 <p style="letter-spacing:.14em;text-transform:uppercase;font-size:12px">Chef Abbie</p>
 <h1 style="font-size:28px;margin:4px 0 16px">Work order</h1>
 <table style="border-collapse:collapse">${clientRows}</table>
 <h2 style="font-size:18px;margin:22px 0 4px">${esc(order.serviceTitle)}</h2>
 <p style="margin:0">${esc(order.line)}</p>
-<p style="margin:4px 0 0">${order.billedGuests} guests × ${esc(formatUsd(order.rateUsd))}</p>
-${minimum}
+${charge}
 <p style="margin:8px 0 0;color:#5c6b7a">${esc(order.detail)}</p>
-<table style="border-collapse:collapse;margin-top:18px">
-${row("Subtotal", formatUsd(order.subtotalUsd))}
-${row("Deposit due", formatUsd(order.depositUsd))}
-${row("Balance due", formatUsd(order.balanceUsd))}
-</table>
 <p style="margin:14px 0 0">${esc(order.depositNote)}</p>
 <p style="margin:4px 0 0">${esc(order.balanceNote)}</p>
 ${order.notes ? `<p style="margin:14px 0 0"><strong>Notes.</strong> ${esc(order.notes)}</p>` : ""}
