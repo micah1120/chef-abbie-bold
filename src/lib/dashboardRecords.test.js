@@ -5,8 +5,9 @@ import { prepareRecord, signedAgreementFor } from "./dashboardRecords";
 describe("dashboardTitle", () => {
   it("names the open dashboard tab", () => {
     expect(dashboardTitle("/dashboard")).toBe("Overview");
-    expect(dashboardTitle("/dashboard/bookings")).toBe("Bookings");
     expect(dashboardTitle("/dashboard/appearances")).toBe("Appearances");
+    expect(dashboardTitle("/dashboard/private-chef")).toBe("Private Chef");
+    expect(dashboardTitle("/dashboard/catering")).toBe("Catering");
     expect(dashboardTitle("/dashboard/subscribers")).toBe("Subscribers");
     expect(dashboardTitle("/dashboard/contacts")).toBe("Contact");
     expect(dashboardTitle("/dashboard/agreements")).toBe("Agreements");

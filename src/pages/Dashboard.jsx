@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { format } from "date-fns";
-import { CalendarDays, Download, Inbox, LayoutDashboard, Loader2, LogOut, Mail, Mic, Pencil, Plus, Printer, ScrollText, Send, Trash2 } from "lucide-react";
+import { ChefHat, Download, Inbox, LayoutDashboard, Loader2, LogOut, Mail, Mic, Pencil, Plus, Printer, ScrollText, Send, Trash2, UtensilsCrossed } from "lucide-react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { IMAGES } from "@/lib/images";
 import { useAuth } from "@/contexts/AuthContext";
@@ -14,10 +14,15 @@ import { downloadWorkOrderPdf, printWorkOrder } from "@/lib/workOrderExport";
 import WorkOrderSheet from "@/components/agreement/WorkOrderSheet";
 import GhostTitle from "@/components/site/GhostTitle";
 
+const SERVICE_DESKS = [
+  { key: "special_appearance", path: "appearances", label: "Appearances", icon: Mic, form: "appearance", empty: "No appearance requests yet.", count: (n) => `${n} in the audience` },
+  { key: "private_chef", path: "private-chef", label: "Private Chef", icon: ChefHat, form: "private_chef", empty: "No private chef dinners yet.", count: (n) => `${n} at the table` },
+  { key: "catering", path: "catering", label: "Catering", icon: UtensilsCrossed, form: "catering", empty: "No catering events yet.", count: (n) => `${n} guests` },
+];
+
 const TABS = [
   { to: "/dashboard", end: true, label: "Overview", icon: LayoutDashboard },
-  { to: "/dashboard/bookings", label: "Bookings", icon: CalendarDays },
-  { to: "/dashboard/appearances", label: "Appearances", icon: Mic },
+  ...SERVICE_DESKS.map((desk) => ({ to: `/dashboard/${desk.path}`, label: desk.label, icon: desk.icon })),
   { to: "/dashboard/subscribers", label: "Subscribers", icon: Mail },
   { to: "/dashboard/contacts", label: "Contact", icon: Inbox },
   { to: "/dashboard/agreements", label: "Agreements", icon: ScrollText },
@@ -177,8 +182,10 @@ function SideNav({ onSignOut }) {
 
 function Overview({ data }) {
   const stats = [
-    { label: "Bookings", value: data.bookings.filter((row) => row.service !== "special_appearance").length },
-    { label: "Appearances", value: data.bookings.filter((row) => row.service === "special_appearance").length },
+    ...SERVICE_DESKS.map((desk) => ({
+      label: desk.label,
+      value: data.bookings.filter((row) => row.service === desk.key).length,
+    })),
     { label: "Subscribers", value: data.signups.length },
     { label: "Contact notes", value: data.contacts.length },
     { label: "Agreements", value: data.agreements.length },
@@ -296,33 +303,40 @@ function SendAgreement({ session, row }) {
   );
 }
 
-function Bookings({ data, session, editor, setEditor, onSave, onDelete, appearance = false }) {
-  const rows = data.bookings.filter((row) => (row.service === "special_appearance") === appearance);
-  const save = appearance ? (values) => onSave({ ...values, service: "special_appearance" }) : onSave;
+function ServiceDesk({ desk, data, session, editor, setEditor, onSave, onDelete }) {
+  const rows = data.bookings.filter((row) => row.service === desk.key);
+  const party = (row) => {
+    const details = bookingParty(row);
+    const count = details.guests ? desk.count(details.guests) : "";
+    return [count, details.city].filter(Boolean).join(" · ");
+  };
   return (
     <Collection
       table="booking_requests"
-      editorKey={appearance ? "appearance" : ""}
-      form={appearance ? RECORD_FORMS.appearance : undefined}
+      editorKey={desk.key}
+      form={RECORD_FORMS[desk.form]}
       editor={editor}
       setEditor={setEditor}
-      onSave={save}
+      onSave={(values) => onSave({ ...values, service: desk.key })}
     >
-      {!rows.length ? <Empty>{appearance ? "No appearance requests yet." : "No booking requests yet."}</Empty> : (
+      {!rows.length ? <Empty>{desk.empty}</Empty> : (
         <div className="grid gap-4 md:grid-cols-2">
-          {rows.map((row) => (
-            <Card key={row.id}>
-              <p className="font-medium text-primary">{person(row) || "Guest"}</p>
-              <p className="mt-1 text-sm">{appearance ? "Special Appearance" : (row.service || "Booking")} · {row.status || "new"} · {when(row.event_date)} {row.event_time ? String(row.event_time).slice(0, 5) : ""}</p>
-              <BookingParty row={row} />
-              <p className="mt-2 text-sm">{row.email}</p>
-              {row.phone ? <p className="text-sm">{row.phone}</p> : null}
-              {bookingParty(row).notes ? <p className="mt-2 text-sm">{bookingParty(row).notes}</p> : null}
-              <SignedBooking signed={signedAgreementFor(row, data.agreements)} />
-              {signedAgreementFor(row, data.agreements) ? null : <SendAgreement session={session} row={row} />}
-              <RowActions onEdit={() => setEditor({ table: "booking_requests", key: appearance ? "appearance" : "", row })} onDelete={() => onDelete("booking_requests", row)} />
-            </Card>
-          ))}
+          {rows.map((row) => {
+            const details = bookingParty(row);
+            return (
+              <Card key={row.id}>
+                <p className="font-medium text-primary">{person(row) || "Guest"}</p>
+                <p className="mt-1 text-sm">{row.status || "new"} · {when(row.event_date)} {row.event_time ? String(row.event_time).slice(0, 5) : ""}</p>
+                {party(row) ? <p className="mt-1 text-sm">{party(row)}</p> : null}
+                <p className="mt-2 text-sm">{row.email}</p>
+                {row.phone ? <p className="text-sm">{row.phone}</p> : null}
+                {details.notes ? <p className="mt-2 text-sm">{details.notes}</p> : null}
+                <SignedBooking signed={signedAgreementFor(row, data.agreements)} />
+                {signedAgreementFor(row, data.agreements) ? null : <SendAgreement session={session} row={row} />}
+                <RowActions onEdit={() => setEditor({ table: "booking_requests", key: desk.key, row })} onDelete={() => onDelete("booking_requests", row)} />
+              </Card>
+            );
+          })}
         </div>
       )}
     </Collection>
@@ -387,12 +401,6 @@ function bookingParty(row) {
   const guests = /^\d+$/.test(String(row.party_size || "")) ? String(row.party_size) : "";
   const city = String(row.notes || "").match(/^City: ([^\n]*)/)?.[1]?.trim() || "";
   return { guests, city, notes: String(row.notes || "").replace(/^City: [^\n]*\n?/, "") };
-}
-
-function BookingParty({ row }) {
-  const party = bookingParty(row);
-  if (!party.guests && !party.city) return null;
-  return <p className="mt-1 text-sm">{[party.guests ? `${party.guests} guests` : "", party.city].filter(Boolean).join(" · ")}</p>;
 }
 
 function SignedBooking({ signed }) {
@@ -638,8 +646,14 @@ function Workspace({ session, onSignOut }) {
           <div className="mt-6">
             <Routes>
               <Route index element={<Overview data={data} />} />
-              <Route path="bookings" element={<Bookings data={data} session={session} editor={editor} setEditor={setEditor} onSave={saveRecord} onDelete={removeRecord} />} />
-              <Route path="appearances" element={<Bookings appearance data={data} session={session} editor={editor} setEditor={setEditor} onSave={saveRecord} onDelete={removeRecord} />} />
+              <Route path="bookings" element={<Navigate to="/dashboard/private-chef" replace />} />
+              {SERVICE_DESKS.map((desk) => (
+                <Route
+                  key={desk.key}
+                  path={desk.path}
+                  element={<ServiceDesk desk={desk} data={data} session={session} editor={editor} setEditor={setEditor} onSave={saveRecord} onDelete={removeRecord} />}
+                />
+              ))}
               <Route path="subscribers" element={<Subscribers data={data} editor={editor} setEditor={setEditor} onSave={saveRecord} onDelete={removeRecord} />} />
               <Route path="contacts" element={<Contacts data={data} editor={editor} setEditor={setEditor} onSave={saveRecord} onDelete={removeRecord} />} />
               <Route path="agreements/:agreementId?" element={<Agreements data={data} editor={editor} setEditor={setEditor} onSave={saveRecord} onDelete={removeRecord} />} />

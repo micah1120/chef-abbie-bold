@@ -22,6 +22,20 @@ function emailOrError(value, label = "email") {
   return { value: address }
 }
 
+function inquiryFields({ guestLabel, cityLabel, notesLabel }) {
+  return [
+    { name: "name", label: "Name", required: true },
+    { name: "email", label: "Email", type: "email", required: true },
+    { name: "phone", label: "Phone" },
+    { name: "event_date", label: "Date", type: "date" },
+    { name: "event_time", label: "Time", type: "time" },
+    { name: "guest_count", label: guestLabel, type: "number" },
+    { name: "location", label: cityLabel },
+    { name: "status", label: "Status", type: "select", options: BOOKING_STATUS },
+    { name: "notes", label: notesLabel, type: "textarea" },
+  ]
+}
+
 export const RECORD_FORMS = {
   booking_requests: {
     title: "Booking",
@@ -40,17 +54,15 @@ export const RECORD_FORMS = {
   },
   appearance: {
     title: "Appearance",
-    fields: [
-      { name: "name", label: "Name", required: true },
-      { name: "email", label: "Email", type: "email", required: true },
-      { name: "phone", label: "Phone" },
-      { name: "event_date", label: "Date", type: "date" },
-      { name: "event_time", label: "Time", type: "time" },
-      { name: "guest_count", label: "Audience", type: "number" },
-      { name: "location", label: "City" },
-      { name: "status", label: "Status", type: "select", options: BOOKING_STATUS },
-      { name: "notes", label: "Notes", type: "textarea" },
-    ],
+    fields: inquiryFields({ guestLabel: "Audience", cityLabel: "City or venue", notesLabel: "Appearance notes" }),
+  },
+  private_chef: {
+    title: "Private chef dinner",
+    fields: inquiryFields({ guestLabel: "Guests at the table", cityLabel: "Home city", notesLabel: "Menu notes" }),
+  },
+  catering: {
+    title: "Catering event",
+    fields: inquiryFields({ guestLabel: "Head count", cityLabel: "Event city", notesLabel: "Event notes" }),
   },
   contact_submissions: {
     title: "Contact note",
