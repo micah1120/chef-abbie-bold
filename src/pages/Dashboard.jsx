@@ -191,8 +191,18 @@ function Overview({ data }) {
     { label: "Agreements", value: data.agreements.length },
   ];
   const latest = [
-    ...data.bookings.slice(0, 3).map((row) => ({ id: row.id, title: person(row) || "Booking", meta: when(row.created_at) })),
-    ...data.contacts.slice(0, 3).map((row) => ({ id: row.id, title: row.name, meta: when(row.created_at) })),
+    ...data.bookings.slice(0, 3).map((row) => ({
+      id: row.id,
+      kind: SERVICE_DESKS.find((desk) => desk.key === row.service)?.label || "Booking",
+      title: person(row) || "Guest",
+      meta: when(row.created_at),
+    })),
+    ...data.contacts.slice(0, 3).map((row) => ({
+      id: `contact-${row.id}`,
+      kind: "Contact note",
+      title: row.name,
+      meta: when(row.created_at),
+    })),
   ].slice(0, 4);
 
   return (
@@ -209,7 +219,8 @@ function Overview({ data }) {
         <div className="grid gap-4 md:grid-cols-2">
           {latest.map((item) => (
             <Card key={item.id}>
-              <p className="font-medium text-primary">{item.title}</p>
+              <p className="text-xs uppercase tracking-[0.18em]">{item.kind}</p>
+              <p className="mt-2 font-medium text-primary">{item.title}</p>
               <p className="mt-1 text-sm">{item.meta}</p>
             </Card>
           ))}
